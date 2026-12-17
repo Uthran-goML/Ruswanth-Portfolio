@@ -451,7 +451,7 @@ export default function HomePage() {
           className="blog-featured-wrap"
           initial={!reduceMotion ? { opacity: 0, y: 40 } : {}}
           whileInView={!reduceMotion ? { opacity: 1, y: 0 } : {}}
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ type: "spring", stiffness: 120, damping: 20, mass: 2 }}
         >
           <BlogPostCard post={featuredPost} featured={true} />
@@ -462,7 +462,7 @@ export default function HomePage() {
           className="blog-three-col-grid"
           initial={!reduceMotion ? { opacity: 0, y: 48 } : {}}
           whileInView={!reduceMotion ? { opacity: 1, y: 0 } : {}}
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ type: "spring", stiffness: 120, damping: 20, mass: 2 }}
         >
           {otherPosts.map((post) => (

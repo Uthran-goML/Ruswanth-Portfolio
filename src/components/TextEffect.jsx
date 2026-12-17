@@ -63,17 +63,45 @@ export default function TextEffect({
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.1 }}
             >
-                {tokens.map((token, index) => (
-                    <motion.span
-                        key={index}
-                        variants={tokenVariants}
-                        className="framer-text-token"
-                        style={{ display: "inline-block", whiteSpace: "pre" }}
-                    >
-                        {token}
-                        {tokenization === "word" && index < tokens.length - 1 ? "\u00A0" : ""}
-                    </motion.span>
-                ))}
+                {tokenization === "word"
+                    ? tokens.map((token, index) => (
+                        <motion.span
+                            key={index}
+                            variants={tokenVariants}
+                            className="framer-text-token"
+                            style={{ display: "inline-block", whiteSpace: "pre" }}
+                        >
+                            {token}
+                            {index < tokens.length - 1 ? "\u00A0" : ""}
+                        </motion.span>
+                    ))
+                    : // Character mode: keep each word's letters together so lines
+                      // only ever wrap between words, never in the middle of one.
+                      text.split(" ").map((word, wIndex, words) => (
+                        <React.Fragment key={wIndex}>
+                            <span style={{ display: "inline-block", whiteSpace: "nowrap" }}>
+                                {word.split("").map((char, cIndex) => (
+                                    <motion.span
+                                        key={cIndex}
+                                        variants={tokenVariants}
+                                        className="framer-text-token"
+                                        style={{ display: "inline-block", whiteSpace: "pre" }}
+                                    >
+                                        {char}
+                                    </motion.span>
+                                ))}
+                            </span>
+                            {wIndex < words.length - 1 && (
+                                <motion.span
+                                    variants={tokenVariants}
+                                    className="framer-text-token"
+                                    style={{ display: "inline-block", whiteSpace: "pre" }}
+                                >
+                                    {" "}
+                                </motion.span>
+                            )}
+                        </React.Fragment>
+                    ))}
             </motion.span>
         </Component>
     )

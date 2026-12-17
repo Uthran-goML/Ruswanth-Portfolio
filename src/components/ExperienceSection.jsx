@@ -96,7 +96,9 @@ export default function ExperienceSection({ experiences = [] }) {
             if (trackRef.current) {
                 const trackWidth = trackRef.current.scrollWidth
                 const windowWidth = window.innerWidth
-                const maxRange = Math.max(0, trackWidth - windowWidth + 140)
+                // Laptop leaves a little trailing slack; on phones the last card should land centred
+                const slack = windowWidth <= 768 ? 0 : 140
+                const maxRange = Math.max(0, trackWidth - windowWidth + slack)
                 setScrollRange(maxRange)
             }
         }
