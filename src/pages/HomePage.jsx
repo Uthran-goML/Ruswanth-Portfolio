@@ -46,18 +46,14 @@ import img3 from "../assets/toolkit_marque/Capcut.svg";
 import img4 from "../assets/toolkit_marque/Clipchamp.svg";
 import img5 from "../assets/toolkit_marque/CorelDraw.svg";
 import img6 from "../assets/toolkit_marque/Figma.svg";
-import img7 from "../assets/toolkit_marque/illustrator.svg";
+import img7 from "../assets/toolkit_marque/Illustrator.svg";
 import img8 from "../assets/toolkit_marque/indesign.svg";
 import img9 from "../assets/toolkit_marque/Photoshop.svg";
-import img10 from "../assets/toolkit_marque/Shopify.svg"
-import {
-  Marquee,
-  MarqueeContent,
-  MarqueeItem,
-} from "@/components/ui/marquee";
+import img10 from "../assets/toolkit_marque/Shopify.svg";
+import { Marquee, MarqueeContent, MarqueeItem } from "@/components/ui/marquee";
 import { Card, CardContent } from "@/components/ui/card";
 
-const carouselImg =[
+const carouselImg = [
   img1,
   img2,
   img3,
@@ -68,19 +64,19 @@ const carouselImg =[
   img8,
   img9,
   img10,
-]
+];
 
 const items = [
-  { icon: img1,},
-  { icon: img2,},
-  { icon: img3,},
-  { icon: img4,},
-  { icon: img5,},
-  { icon: img6,},
-  { icon: img7,},
-  { icon: img8,},
-  { icon: img9,},
-  { icon: img10,},
+  { icon: img1 },
+  { icon: img2 },
+  { icon: img3 },
+  { icon: img4 },
+  { icon: img5 },
+  { icon: img6 },
+  { icon: img7 },
+  { icon: img8 },
+  { icon: img9 },
+  { icon: img10 },
 ];
 
 const MarqueeDemo = () => (
@@ -90,7 +86,11 @@ const MarqueeDemo = () => (
         <MarqueeItem key={idx}>
           <div className="toolkit-badge">
             {typeof Icon === "string" ? (
-              <img src={Icon} alt={`tool-${idx}`} className="toolkit-badge-icon" />
+              <img
+                src={Icon}
+                alt={`tool-${idx}`}
+                className="toolkit-badge-icon"
+              />
             ) : (
               <Icon className="toolkit-badge-icon" />
             )}
@@ -139,26 +139,36 @@ export default function HomePage() {
 
       {/* 1. HERO SECTION */}
       <section className="home-hero-section">
-          <main className="hero-section-cloud-img">
-            <img src={cloudBg} alt="" />
-          </main>
-           <header className="hero-section-header-and-logo">
-                <img className="hero-section-name-logo" src={secondaryLogo} alt="" />
-                <img src={logomark} alt="" />
-                <div className="contact-header-button">
-                  <button>Contact</button>
-                </div>
-            </header>
-            <main className="hero-section-main">
-              <div className="hero-section-main-text-left-div">
-                <p><span className="hero-section-main-text-greeting-hand">👋</span>Hey, I’m <span className="hero-section-main-text-name">Raswanth</span></p>
-              </div>
-              <div className="hero-section-main-text-center-div"><p>Visual Designer</p></div>
-              <div className="hero-section-main-text-right-div"><p>Making pixels behave and brands stop looking like everyone else.</p></div>
-            </main>
-            <main className="hero-section-peron-img-div">
-                 <img src={heroPerson} alt="" />
-            </main>
+        <main className="hero-section-cloud-img">
+          <img src={cloudBg} alt="" />
+        </main>
+        <header className="hero-section-header-and-logo">
+          <img className="hero-section-name-logo" src={secondaryLogo} alt="" />
+          <img src={logomark} alt="" />
+          <div className="contact-header-button">
+            <button>Contact</button>
+          </div>
+        </header>
+        <main className="hero-section-main">
+          <div className="hero-section-main-text-left-div">
+            <p>
+              <span className="hero-section-main-text-greeting-hand">👋</span>
+              Hey, I’m{" "}
+              <span className="hero-section-main-text-name">Raswanth</span>
+            </p>
+          </div>
+          <div className="hero-section-main-text-center-div">
+            <p>Visual Designer</p>
+          </div>
+          <div className="hero-section-main-text-right-div">
+            <p>
+              Making pixels behave and brands stop looking like everyone else.
+            </p>
+          </div>
+        </main>
+        <main className="hero-section-peron-img-div">
+          <img src={heroPerson} alt="" />
+        </main>
       </section>
 
       {/* 2. TRUST / PHILOSOPHY STRIP */}
@@ -206,13 +216,11 @@ export default function HomePage() {
               </div> */}
             </div>
 
-            <h2 className="trust-headline">
-              Turning Ideas Into Impact
-            </h2>
+            <h2 className="trust-headline">Turning Ideas Into Impact</h2>
             <p className="trust-description">
-              I turn complex ideas into brands people remember and experiences 
-              people connect with — thoughtful visuals, intuitive interfaces, and design that 
-              makes even the complicated feel effortless.
+              I turn complex ideas into brands people remember and experiences
+              people connect with — thoughtful visuals, intuitive interfaces,
+              and design that makes even the complicated feel effortless.
             </p>
           </motion.div>
           {/* Right subtle wreath ornament */}
@@ -300,8 +308,8 @@ export default function HomePage() {
       {/* 4. SERVICES */}
 
       {/* 5. BENEFITS COLLAGE (BENTO GRID WITH EXACT SCROLL TRANSFORMS) */}
-        <AboutSection/>
-     
+      <AboutSection />
+
       {/* 6. EXPERIENCE */}
       <ExperienceSection experiences={experiences} />
 
@@ -315,11 +323,13 @@ export default function HomePage() {
           transition={{ type: "spring", duration: 1, bounce: 0.2 }}
         >
           <SectionLabel>Portfolio</SectionLabel>
-          <h2 className="section-title">A little bit of pixels, a lot of purpose.</h2>
+          <h2 className="section-title">
+            A little bit of pixels, a lot of purpose.
+          </h2>
           <p className="section-subtitle">
-            Explore a collection of brand identities, digital experiences, 
-            marketing visuals, and creative experiments. Every project 
-            is an opportunity to turn bold ideas into meaningful design.
+            Explore a collection of brand identities, digital experiences,
+            marketing visuals, and creative experiments. Every project is an
+            opportunity to turn bold ideas into meaningful design.
           </p>
 
           {/* Featured On Wordmarks */}
@@ -338,9 +348,9 @@ export default function HomePage() {
               <span className="wordmark-item">ASTER MAGAZINE</span>
             </div>
             </marquee> */}
-             <div className="carousel"> 
-              <MarqueeDemo/>
-               </div>
+            <div className="carousel">
+              <MarqueeDemo />
+            </div>
           </div>
         </motion.div>
 
@@ -371,9 +381,9 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-           <div className="portfolio-deck-row portfolio-deck-top">
+          <div className="portfolio-deck-row portfolio-deck-top">
             <div className="portfolio-two-col-grid">
-              {portfolioProjects.slice(2,3).map((proj) => (
+              {portfolioProjects.slice(2, 3).map((proj) => (
                 <PortfolioCard
                   key={proj.id}
                   project={proj}
@@ -382,9 +392,9 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-           <div className="portfolio-deck-row portfolio-deck-top">
+          <div className="portfolio-deck-row portfolio-deck-top">
             <div className="portfolio-two-col-grid">
-              {portfolioProjects.slice(3,4).map((proj) => (
+              {portfolioProjects.slice(3, 4).map((proj) => (
                 <PortfolioCard
                   key={proj.id}
                   project={proj}
