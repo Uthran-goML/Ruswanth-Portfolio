@@ -1,16 +1,15 @@
-import React from "react"
-import { Link } from "react-router-dom"
-import { motion, useReducedMotion } from "framer-motion"
-import taylorAvatar from "../assets/taylor_morgan.jpg"
-import {gearList} from '../data/content.js'
-import SectionLabel from '../components/sectionLabel.jsx'
-import Footer from '../components/Footer.jsx'
-import CTASection from "../components/CTASection.jsx"
-import Ruswanthlogo from "../assets/Secondary logo.svg"
-import logo from '../assets/Logomark.png'
+import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import taylorAvatar from "../assets/taylor_morgan.jpg";
+import { gearList } from "../data/content.js";
+import SectionLabel from "../components/SectionLabel.jsx";
+import Footer from "../components/Footer.jsx";
+import CTASection from "../components/CTASection.jsx";
+import Ruswanthlogo from "../assets/Secondary logo.svg";
+import logo from "../assets/Logomark.png";
 
 export function ApertureLogo({ size = 28 }: { size?: number }) {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useReducedMotion();
 
   return (
     <motion.div
@@ -37,17 +36,21 @@ export function ApertureLogo({ size = 28 }: { size?: number }) {
         <line x1="16.62" y1="12" x2="10.88" y2="21.94" />
       </svg>
     </motion.div>
-  )
+  );
 }
 
 export const AboutPage: React.FC = () => {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useReducedMotion();
 
   return (
     <div className="about-page-wrapper">
       {/* Top Header Navigation */}
       <header className="about-top-bar">
-        <Link to="/" className="about-top-brand" aria-label="August Renner - Photographer">
+        <Link
+          to="/"
+          className="about-top-brand"
+          aria-label="August Renner - Photographer"
+        >
           <img src={Ruswanthlogo} alt="" />
         </Link>
 
@@ -75,7 +78,11 @@ export const AboutPage: React.FC = () => {
               aria-label="Profile image placeholder"
               initial={!reduceMotion ? { scale: 0.94, opacity: 0 } : {}}
               animate={!reduceMotion ? { scale: 1, opacity: 1 } : {}}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+              transition={{
+                duration: 0.8,
+                ease: [0.22, 1, 0.36, 1],
+                delay: 0.1,
+              }}
             >
               {/* Empty circle for image — drop an <img> here when ready */}
             </motion.div>
@@ -92,8 +99,9 @@ export const AboutPage: React.FC = () => {
             </h1>
 
             <p className="about-main-bio">
-            Visual Designer with 3+ years of experience in branding, graphic design,
-             UI/UX, and digital experiences, blending creative strategy with AI-powered design.
+              Visual Designer with 3+ years of experience in branding, graphic
+              design, UI/UX, and digital experiences, blending creative strategy
+              with AI-powered design.
             </p>
 
             <Link to="/portfolio" className="about-cta-btn">
@@ -116,8 +124,12 @@ export const AboutPage: React.FC = () => {
           <div className="about-editorial-bio-col">
             <p className="about-editorial-dropcap-p">
               <span className="about-editorial-dropcap">I</span>
-              'm Raswanth Srinivasan, a Visual Designer with 3+ years of experience in brand identity, graphic design, UI/UX design, website design, 
-              packaging, and digital marketing. I create impactful visual identities, engaging digital experiences, and strategic marketing creatives that help businesses stand out and connect with their audiences.
+              'm Raswanth Srinivasan, a Visual Designer with 3+ years of
+              experience in brand identity, graphic design, UI/UX design,
+              website design, packaging, and digital marketing. I create
+              impactful visual identities, engaging digital experiences, and
+              strategic marketing creatives that help businesses stand out and
+              connect with their audiences.
             </p>
             {/* <p className="about-editorial-p">
               My approach is simple: create thoughtful images that feel honest,
@@ -131,10 +143,12 @@ export const AboutPage: React.FC = () => {
           {/* Right Column: Featured Quote with Client Avatar */}
           <div className="about-editorial-quote-col">
             <blockquote className="about-editorial-dropcap-p">
-              My approach combines creative strategy, visual storytelling, and 
-              AI-powered design workflows to transform complex ideas into clear, 
-              memorable brand experiences. From logo design and branding to web interfaces 
-              and marketing campaigns, I create purposeful, cohesive designs that strengthen brand recognition, improve user experiences, and deliver meaningful impact.
+              My approach combines creative strategy, visual storytelling, and
+              AI-powered design workflows to transform complex ideas into clear,
+              memorable brand experiences. From logo design and branding to web
+              interfaces and marketing campaigns, I create purposeful, cohesive
+              designs that strengthen brand recognition, improve user
+              experiences, and deliver meaningful impact.
             </blockquote>
 
             {/* <div className="about-editorial-author">
@@ -150,42 +164,47 @@ export const AboutPage: React.FC = () => {
             </div> */}
           </div>
         </motion.div>
-         <section className="about-gear-section">
-                         <motion.div
-                             className="section-center-header"
-                             initial={!reduceMotion ? { opacity: 0, y: 40 } : {}}
-                             whileInView={!reduceMotion ? { opacity: 1, y: 0 } : {}}
-                             viewport={{ once: true, amount: 0.5 }}
-                             transition={{ type: "spring", duration: 1, bounce: 0.2 }}
-                         >
-                             <SectionLabel>Tools and expertise</SectionLabel>
-                             <h2 className="section-title">My creative toolkit</h2>
-                             <p className="section-subtitle">
-                                 My creative toolkit brings ideas to life through thoughtful design, the right tools, and a little creative experimentation.
-                                 </p>
-                         </motion.div>
-         
-                         <motion.div
-                             className="gear-table-container"
-                             initial={!reduceMotion ? { opacity: 0, y: 40 } : {}}
-                             whileInView={!reduceMotion ? { opacity: 1, y: 0 } : {}}
-                             viewport={{ once: true, amount: 0.2 }}
-                             transition={{ type: "spring", duration: 1, bounce: 0.2, delay: 0.1 }}
-                         >
-                             {gearList.map((g, idx) => (
-                                 <div key={idx} className="gear-table-row">
-                                     <span className="gear-category">{g.category}</span>
-                                     <strong className="gear-item">{g.item}</strong>
-                                 </div>
-                             ))}
-                         </motion.div>
-                     </section>
-                     <CTASection/>
-                     <Footer/>
-      </section>
-      
-    </div>
-  )
-}
+        <section className="about-gear-section">
+          <motion.div
+            className="section-center-header"
+            initial={!reduceMotion ? { opacity: 0, y: 40 } : {}}
+            whileInView={!reduceMotion ? { opacity: 1, y: 0 } : {}}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ type: "spring", duration: 1, bounce: 0.2 }}
+          >
+            <SectionLabel>Tools and expertise</SectionLabel>
+            <h2 className="section-title">My creative toolkit</h2>
+            <p className="section-subtitle">
+              My creative toolkit brings ideas to life through thoughtful
+              design, the right tools, and a little creative experimentation.
+            </p>
+          </motion.div>
 
-export default AboutPage
+          <motion.div
+            className="gear-table-container"
+            initial={!reduceMotion ? { opacity: 0, y: 40 } : {}}
+            whileInView={!reduceMotion ? { opacity: 1, y: 0 } : {}}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              type: "spring",
+              duration: 1,
+              bounce: 0.2,
+              delay: 0.1,
+            }}
+          >
+            {gearList.map((g, idx) => (
+              <div key={idx} className="gear-table-row">
+                <span className="gear-category">{g.category}</span>
+                <strong className="gear-item">{g.item}</strong>
+              </div>
+            ))}
+          </motion.div>
+        </section>
+        <CTASection />
+        <Footer />
+      </section>
+    </div>
+  );
+};
+
+export default AboutPage;
