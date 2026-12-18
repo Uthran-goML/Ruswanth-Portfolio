@@ -47,7 +47,7 @@ import img4 from "../assets/toolkit_marque/Clipchamp.svg";
 import img5 from "../assets/toolkit_marque/CorelDraw.svg";
 import img6 from "../assets/toolkit_marque/Figma.svg";
 import img7 from "../assets/toolkit_marque/Illustrator.svg";
-import img8 from "../assets/toolkit_marque/indesign.svg";
+import img8 from "../assets/toolkit_marque/Indesign.svg";
 import img9 from "../assets/toolkit_marque/Photoshop.svg";
 import img10 from "../assets/toolkit_marque/Shopify.svg";
 import { Marquee, MarqueeContent, MarqueeItem } from "@/components/ui/marquee";
